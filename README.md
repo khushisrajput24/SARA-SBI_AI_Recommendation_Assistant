@@ -1,1 +1,1 @@
-# SARA-SBI_AI_Recommendation_Assitent
+# SARA-SBI_AI_Recommendation_Assistant

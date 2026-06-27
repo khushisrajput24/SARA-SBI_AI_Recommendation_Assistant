@@ -1,14 +1,49 @@
-import { useEffect, useState } from "react";
-import { getRecommendations } from "@/lib/api";
+"use client";
 
-type Recommendations = Awaited<ReturnType<typeof getRecommendations>>;
+import { useEffect } from "react";
 
-export const useRecommendations = () => {
-  const [data, setData] = useState<Recommendations>([]);
+import { RecommendationAgent } from "@/agents/RecommendationAgent";
 
-  useEffect(() => {
-    getRecommendations().then(setData);
-  }, []);
+import { useRecommendationStore } from "@/store/recommendationStore";
 
-  return data;
-};
+export function useRecommendations(){
+
+    const{
+
+        recommendations,
+
+        selectedProduct,
+
+        loading,
+
+        error,
+
+        selectProduct
+
+    }=useRecommendationStore();
+
+    useEffect(()=>{
+
+        if(!recommendations){
+
+            RecommendationAgent.initialize();
+
+        }
+
+    },[]);
+
+    return{
+
+        recommendations,
+
+        selectedProduct,
+
+        loading,
+
+        error,
+
+        selectProduct
+
+    };
+
+}

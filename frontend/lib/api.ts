@@ -1,41 +1,49 @@
-import {
-  eventPredictions,
-  goals,
-  mockUser,
-  productDetails,
-  recommendations,
-  scenarios,
-} from "./mockData";
+import { PredictionResponse, RecommendationResponse } from "./types";
 
-const delay = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
+const API = "http://127.0.0.1:8000";
 
-export async function getUser() {
-  await delay(300);
-  return mockUser;
+export async function fetchPrediction(
+    customerId: number
+): Promise<PredictionResponse> {
+    const response = await fetch(
+        `${API}/event-prediction`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                customerId
+            }),
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch prediction");
+    }
+
+    return response.json();
 }
 
-export async function getEvents() {
-  await delay(300);
-  return eventPredictions;
-}
+export async function fetchRecommendations(
+    customerId: number
+): Promise<RecommendationResponse> {
+    const response = await fetch(
+        `${API}/recommendations`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customerId
+            })
+        }
+    );
 
-export async function getGoals() {
-  await delay(300);
-  return goals;
-}
+    if (!response.ok) {
+        throw new Error("Unable to fetch recommendations");
+    }
 
-export async function getRecommendations() {
-  await delay(300);
-  return recommendations;
-}
-
-export async function getProduct(id: string) {
-  await delay(300);
-  return productDetails[id];
-}
-
-export async function getScenarios() {
-  await delay(300);
-  return scenarios;
+    return response.json();
 }

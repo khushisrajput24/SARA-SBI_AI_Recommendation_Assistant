@@ -2,157 +2,105 @@
 
 import {
 
-PieChart,
-
-Pie,
-
-Cell,
-
 ResponsiveContainer,
+
+BarChart,
+
+Bar,
+
+XAxis,
+
+YAxis,
 
 Tooltip,
 
-Legend
+CartesianGrid,
 
 } from "recharts";
 
-import { usePredictionStore } from "@/store/predictionStore";
+const data = [
 
-const COLORS = [
+{ name: "Rent", amount: 32000 },
 
-"#2563EB",
+{ name: "Jewellery", amount: 122000 },
 
-"#0EA5E9",
+{ name: "Travel", amount: 69000 },
 
-"#14B8A6",
+{ name: "Education", amount: 19000 },
 
-"#F59E0B",
+{ name: "Medical", amount: 13000 },
 
-"#8B5CF6",
+{ name: "Shopping", amount: 91000 },
 
-"#EC4899",
-
-"#22C55E"
+{ name: "UPI", amount: 37000 },
 
 ];
 
-export default function CategoryChart(){
+export default function CategoryChart() {
 
-const prediction=
+return (
 
-usePredictionStore(
+<div className="rounded-3xl border bg-white p-7 shadow-sm">
 
-(state)=>state.prediction
+<h2 className="text-2xl font-bold text-slate-800">
 
-);
+Spending Categories
 
-if(!prediction){
+</h2>
 
-return(
+<p className="mb-6 text-slate-500">
 
-<div className="flex h-[320px] items-center justify-center rounded-3xl border border-slate-200 bg-white shadow-sm">
-
-<p className="text-slate-500">
-
-Waiting for category analysis...
+Major expense categories
 
 </p>
 
-</div>
+<div className="h-[360px]">
 
-);
+<ResponsiveContainer>
 
-}
+<BarChart
 
-return(
+layout="vertical"
 
-<div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+data={data}
 
-<div className="mb-6">
+margin={{
 
-<h3 className="text-xl font-bold">
+left: 20,
 
-Expense Categories
-
-</h3>
-
-<p className="text-sm text-slate-500">
-
-Transaction Distribution
-
-</p>
-
-</div>
-
-<ResponsiveContainer
-
-width="100%"
-
-height={320}
+}}
 
 >
 
-<PieChart>
+<CartesianGrid strokeDasharray="3 3" />
 
-<Pie
+<XAxis type="number" />
 
-data={
+<YAxis
 
-prediction.categoryDistribution
+type="category"
 
-}
-
-dataKey="amount"
-
-nameKey="category"
-
-innerRadius={70}
-
-outerRadius={105}
-
-paddingAngle={4}
-
->
-
-{
-
-prediction.categoryDistribution.map(
-
-(_,index)=>(
-
-<Cell
-
-key={index}
-
-fill={
-
-COLORS[
-
-index%
-
-COLORS.length
-
-]
-
-}
+dataKey="name"
 
 />
 
-)
+<Tooltip />
 
-)
+<Bar
 
-}
+dataKey="amount"
 
-</Pie>
+fill="#22c55e"
 
-<Tooltip/>
+radius={[0,8,8,0]}
 
-<Legend/>
+/>
 
-</PieChart>
+</BarChart>
 
 </ResponsiveContainer>
+
+</div>
 
 </div>
 

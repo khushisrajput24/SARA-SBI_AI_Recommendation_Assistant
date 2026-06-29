@@ -70,7 +70,7 @@ const items = [
     icon: SlidersHorizontal,
   },
   {
-    label: "Alternate Futures",
+    label: "Simulator",
     href: "/simulator",
     icon: GitBranch,
   },

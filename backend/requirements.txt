@@ -6,3 +6,7 @@ scikit-learn
 catboost
 joblib
 python-multipart
+python-dotenv
+supabase
+google-generativeai
+shap
